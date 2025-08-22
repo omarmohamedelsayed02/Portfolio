@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar Mohamed - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+    
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <div class="theme-toggle-ball"></div>
+    </div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative bg-grid">
+        <div class="floating-particles" id="particles"></div>
+        <div class="code-bg" id="codeBg"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="hero-content">
+                    <div class="header-container">
+                        <div class="profile-image">
+                            👨‍💻
+                        </div>
+                        <div>
+                            <div class="name-animation">Omar Mohamed</div>
+                            <div class="text-xl text-slate-400 mt-2">Full Stack Developer</div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm text-cyan-400 mb-4 font-semibold tracking-wider uppercase">
+                        Welcome to the Future 🚀
+                    </div>
+                    <h1 class="text-4xl lg:text-5xl font-black mb-6 leading-tight">
+                        I Build 
+                        <span class="neon-text">Digital</span>
+                        <br>
+                        <span class="holographic">Experiences</span>
+                    </h1>
+                    <p class="text-xl text-slate-400 mb-8 leading-relaxed">
+                        20-year-old Full Stack Developer crafting next-generation web applications and mobile experiences with cutting-edge technologies
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6 mb-12">
+                        <button class="cyber-btn text-lg">View My Work</button>
+                        <button class="cyber-btn text-lg" style="background: transparent; border: 2px solid var(--primary);">Get In Touch</button>
+                    </div>
+                    
+                    <!-- Animated Stats -->
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="text-center glass p-4 rounded-xl">
+                            <div class="stat-number" data-count="10">0</div>
+                            <div class="text-sm text-slate-400 uppercase tracking-wider">Projects</div>
+                        </div>
+                        <div class="text-center glass p-4 rounded-xl">
+                            <div class="stat-number" data-count="2">0</div>
+                            <div class="text-sm text-slate-400 uppercase tracking-wider">Years Exp</div>
+                        </div>
+                        <div class="text-center glass p-4 rounded-xl">
+                            <div class="stat-number" data-count="8">0</div>
+                            <div class="text-sm text-slate-400 uppercase tracking-wider">Technologies</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="glass p-8 neon-border">
+                        <div class="font-mono text-sm text-cyan-400 leading-relaxed">
+                            <div class="mb-2">const developer = {</div>
+                            <div class="ml-4 mb-2">name: <span class="text-yellow-400">"Omar Mohamed"</span>,</div>
+                            <div class="ml-4 mb-2">age: <span class="text-purple-400">20</span>,</div>
+                            <div class="ml-4 mb-2">role: <span class="text-green-400">"Full Stack Developer"</span>,</div>
+                            <div class="ml-4 mb-2">skills: [</div>
+                            <div class="ml-8 mb-2"><span class="text-orange-400">"HTML/CSS/JS"</span>,</div>
+                            <div class="ml-8 mb-2"><span class="text-blue-400">"PHP"</span>, <span class="text-green-400">"Python"</span>,</div>
+                            <div class="ml-8 mb-2"><span class="text-cyan-400">"Dart/Flutter"</span>,</div>
+                            <div class="ml-8 mb-2"><span class="text-pink-400">"UI/UX Design"</span></div>
+                            <div class="ml-4 mb-2">],</div>
+                            <div class="ml-4 mb-2">passion: <span class="text-red-400">"Building the Future"</span></div>
+                            <div>};</div>
+                            <div class="mt-4 text-white">
+                                <span class="text-purple-400">console</span>.<span class="text-yellow-400">log</span>(<span class="text-green-400">"Ready to innovate!"</span>);
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="floating-particles"></div>
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="about-visual">
+                    <div class="w-80 h-80 mx-auto relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 via-purple-600 to-cyan-500 rounded-3xl animate-pulse"></div>
+                        <div class="absolute inset-4 bg-slate-900 rounded-2xl flex items-center justify-center text-6xl">
+                            
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 text-center">
+                            <div class="text-sm font-semibold glass p-2 rounded-lg"><img src="me.jpg" alt=""></div>
+                        </div>
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-4 -right-4 w-8 h-8 bg-cyan-400 rounded-full animate-bounce"></div>
+                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-400 rounded-full animate-bounce" style="animation-delay: 0.5s;"></div>
+                    </div>
+                </div>
+                
+                <div class="about-content">
+                    <h2 class="text-5xl font-black mb-6">
+                        About <span class="holographic">Me</span>
+                    </h2>
+                    <p class="text-lg text-slate-400 mb-6 leading-relaxed">
+                        I'm Omar Mohamed, a 20-year-old Full Stack Developer and Computer Science student passionate about creating digital experiences that push the boundaries of what's possible.
+                    </p>
+                    <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+                        With 2+ years of experience, I specialize in transforming ideas into reality through clean code, stunning interfaces, and innovative solutions that make a difference.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass p-6 card-3d">
+                            <div class="text-3xl mb-3">🎓</div>
+                            <div class="font-bold mb-2">Education</div>
+                            <div class="text-sm text-slate-400">Computer Science Student</div>
+                        </div>
+                        <div class="glass p-6 card-3d">
+                            <div class="text-3xl mb-3">💼</div>
+                            <div class="font-bold mb-2">Experience</div>
+                            <div class="text-sm text-slate-400">2+ Years</div>
+                        </div>
+                        <div class="glass p-6 card-3d">
+                            <div class="text-3xl mb-3">🚀</div>
+                            <div class="font-bold mb-2">Projects</div>
+                            <div class="text-sm text-slate-400">10+ Completed</div>
+                        </div>
+                        <div class="glass p-6 card-3d">
+                            <div class="text-3xl mb-3">🌟</div>
+                            <div class="font-bold mb-2">Specialty</div>
+                            <div class="text-sm text-slate-400">Full Stack</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative">
+        <div class="floating-particles"></div>
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-16">
+                <h2 class="text-5xl font-black mb-6">
+                    Technical <span class="holographic">Arsenal</span>
+                </h2>
+                <p class="text-xl text-slate-400">Technologies and tools I use to build the future</p>
+            </div>
+            
+            <div class="skill-orb">
+                <div class="orb-center">💻</div>
+                <div class="skill-node" title="HTML/CSS" style="animation-delay: 0s;">🌐</div>
+                <div class="skill-node" title="JavaScript" style="animation-delay: -2.5s;">⚡</div>
+                <div class="skill-node" title="PHP" style="animation-delay: -5s;">🐘</div>
+                <div class="skill-node" title="Python" style="animation-delay: -7.5s;">🐍</div>
+                <div class="skill-node" title="Dart/Flutter" style="animation-delay: -10s;">💙</div>
+                <div class="skill-node" title="UI/UX Design" style="animation-delay: -12.5s;">🎨</div>
+                <div class="skill-node" title="C Programming" style="animation-delay: -15s;">⚙️</div>
+                <div class="skill-node" title="Database" style="animation-delay: -17.5s;">🗄️</div>
+            </div>
+            
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <div class="glass p-8 card-3d">
+                    <div class="text-5xl mb-6">🎨</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Frontend Mastery</h3>
+                    <div class="space-y-3 text-slate-400">
+                        <div class="flex items-center justify-between">
+                            <span>HTML5 & CSS3</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-18 h-2 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>JavaScript ES6+</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-16 h-2 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>UI/UX Design</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-17 h-2 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass p-8 card-3d">
+                    <div class="text-5xl mb-6">⚙️</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Backend Power</h3>
+                    <div class="space-y-3 text-slate-400">
+                        <div class="flex items-center justify-between">
+                            <span>PHP Development</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-16 h-2 bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Python Programming</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-15 h-2 bg-gradient-to-r from-green-400 to-blue-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Database Design</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-17 h-2 bg-gradient-to-r from-red-400 to-pink-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass p-8 card-3d">
+                    <div class="text-5xl mb-6">📱</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Mobile Innovation</h3>
+                    <div class="space-y-3 text-slate-400">
+                        <div class="flex items-center justify-between">
+                            <span>Flutter/Dart</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-16 h-2 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Cross-platform</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-15 h-2 bg-gradient-to-r from-green-400 to-teal-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>App Publishing</span>
+                            <div class="w-20 h-2 bg-gray-700 rounded-full">
+                                <div class="w-14 h-2 bg-gradient-to-r from-orange-400 to-red-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative">
+        <div class="floating-particles"></div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-6">
+                    Featured <span class="holographic">Projects</span>
+                </h2>
+                <p class="text-xl text-slate-400">Real projects with live demos and source code</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: Watch Store -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-gray-500 to-slate-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        ⌚
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">O'Clock Watch Store</h3>
+                        <p class="text-slate-400 mb-4">Premium watch e-commerce platform with elegant design and smooth animations</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">HTML/CSS</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">JavaScript</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">E-commerce</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://o-oclock-store.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Cafe Website -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        ☕
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Modern Cafe Experience</h3>
+                        <p class="text-slate-400 mb-4">Interactive cafe website with digital menu and online ordering system</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">CSS3</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Menu System</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://cafe-iota-cyan.vercel.app/#menu" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Medical Platform -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        🏥
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Roshta Medical Platform</h3>
+                        <p class="text-slate-400 mb-4">Healthcare management system with appointment booking and patient records</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">PHP</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">MySQL</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Healthcare</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://roshta.vercel.app/index.html" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 4: Car Agency -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        🚗
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Car Agency Platform</h3>
+                        <p class="text-slate-400 mb-4">Automotive marketplace with advanced search and virtual showroom features</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">JavaScript</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">CSS3</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Automotive</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://car-agency-phi.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 5: Movie Platform -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        🎬
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Cinema Streaming Platform</h3>
+                        <p class="text-slate-400 mb-4">Modern movie streaming website with advanced search and recommendations</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">HTML5</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">CSS3</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Entertainment</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://tv-sigma-orpin.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 6: E-commerce -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        🛒
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Koshk E-commerce</h3>
+                        <p class="text-slate-400 mb-4">Full-featured online marketplace with shopping cart and payment integration</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">PHP</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">MySQL</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">E-commerce</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://koshk.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 7: Software Company -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        💻
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Quantum Div Tech</h3>
+                        <p class="text-slate-400 mb-4">Modern software company website with portfolio showcase and service offerings</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">CSS3</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Corporate</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://quantum-div.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 8: Cleaning Service -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        🧹
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">CC Cleaning Services</h3>
+                        <p class="text-slate-400 mb-4">Professional cleaning service website with booking system and service packages</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">HTML5</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">JavaScript</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Services</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://cc-mu-eosin.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 9: Hajj & Umrah -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        🕌
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">3omra Pilgrimage</h3>
+                        <p class="text-slate-400 mb-4">Complete Hajj and Umrah booking platform with travel packages and guides</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">PHP</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">MySQL</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Travel</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://3omra-fawn.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 10: Previous Portfolio -->
+                <div class="project-card">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-6xl relative overflow-hidden">
+                        👨‍💻
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Previous Portfolio</h3>
+                        <p class="text-slate-400 mb-4">My previous portfolio design showcasing earlier projects and skills</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">HTML5</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">CSS3</span>
+                            <span class="px-3 py-1 bg-indigo-600 text-xs rounded-full">Portfolio</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://omar-xi.vercel.app/" target="_blank" class="cyber-btn mb-4">Live Demo</a>
+                        <button class="cyber-btn" style="background: transparent; border: 2px solid white;">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 relative">
+        <div class="floating-particles"></div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-6">
+                    My <span class="holographic">Services</span>
+                </h2>
+                <p class="text-xl text-slate-400">Cutting-edge solutions for the digital age</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass p-8 text-center card-3d">
+                    <div class="text-6xl mb-6">🌐</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Web Development</h3>
+                    <p class="text-slate-400 mb-6">Next-generation web applications with cutting-edge technologies</p>
+                    <ul class="text-sm text-slate-400 space-y-2 text-left">
+                        <li>• Progressive Web Apps</li>
+                        <li>• E-commerce Solutions</li>
+                        <li>• CMS Development</li>
+                        <li>• API Integration</li>
+                    </ul>
+                </div>
+                
+                <div class="glass p-8 text-center card-3d">
+                    <div class="text-6xl mb-6">📱</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Mobile Apps</h3>
+                    <p class="text-slate-400 mb-6">Cross-platform mobile experiences that engage users</p>
+                    <ul class="text-sm text-slate-400 space-y-2 text-left">
+                        <li>• Flutter Development</li>
+                        <li>• Cross-platform Apps</li>
+                        <li>• UI/UX Design</li>
+                        <li>• App Store Publishing</li>
+                    </ul>
+                </div>
+                
+                <div class="glass p-8 text-center card-3d">
+                    <div class="text-6xl mb-6">🎨</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">UI/UX Design</h3>
+                    <p class="text-slate-400 mb-6">Stunning interfaces that captivate and convert</p>
+                    <ul class="text-sm text-slate-400 space-y-2 text-left">
+                        <li>• Modern Interface Design</li>
+                        <li>• User Experience Optimization</li>
+                        <li>• Interactive Prototypes</li>
+                        <li>• Brand Identity</li>
+                    </ul>
+                </div>
+                
+                <div class="glass p-8 text-center card-3d">
+                    <div class="text-6xl mb-6">⚙️</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Backend Development</h3>
+                    <p class="text-slate-400 mb-6">Robust server-side solutions and APIs</p>
+                    <ul class="text-sm text-slate-400 space-y-2 text-left">
+                        <li>• RESTful APIs</li>
+                        <li>• Database Design</li>
+                        <li>• Authentication Systems</li>
+                        <li>• Performance Optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="glass p-8 text-center card-3d">
+                    <div class="text-6xl mb-6">🛠️</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Maintenance & Support</h3>
+                    <p class="text-slate-400 mb-6">Continuous support and optimization services</p>
+                    <ul class="text-sm text-slate-400 space-y-2 text-left">
+                        <li>• Regular Maintenance</li>
+                        <li>• Security Updates</li>
+                        <li>• 24/7 Technical Support</li>
+                        <li>• Performance Monitoring</li>
+                    </ul>
+                </div>
+                
+                <div class="glass p-8 text-center card-3d">
+                    <div class="text-6xl mb-6">🚀</div>
+                    <h3 class="text-2xl font-bold mb-4 neon-text">Tech Consulting</h3>
+                    <p class="text-slate-400 mb-6">Strategic technology guidance for your projects</p>
+                    <ul class="text-sm text-slate-400 space-y-2 text-left">
+                        <li>• Requirements Analysis</li>
+                        <li>• Technology Selection</li>
+                        <li>• Project Planning</li>
+                        <li>• Performance Audits</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 relative">
+        <div class="floating-particles"></div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-6">
+                    Pricing <span class="holographic">Plans</span>
+                </h2>
+                <p class="text-xl text-slate-400">Choose the perfect plan for your project</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic Package -->
+                <div class="pricing-card">
+                    <div class="text-center mb-8">
+                        <div class="text-5xl mb-4">🌟</div>
+                        <h3 class="text-2xl font-bold mb-4">Starter</h3>
+                        <div class="text-4xl font-bold text-indigo-400 mb-2">$299</div>
+                        <div class="text-slate-400">Perfect for small projects</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            5-page website
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Responsive design
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Contact form
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Basic SEO
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            1 month support
+                        </li>
+                    </ul>
+                    <button class="cyber-btn w-full">Choose Plan</button>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="pricing-card featured">
+                    <div class="text-center mb-8">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h3 class="text-2xl font-bold mb-4">Professional</h3>
+                        <div class="text-4xl font-bold text-indigo-400 mb-2">$599</div>
+                        <div class="text-slate-400">Most popular choice</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            10-page website
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Custom design
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Admin panel
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Database integration
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Advanced SEO
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            3 months support
+                        </li>
+                    </ul>
+                    <button class="cyber-btn w-full">Choose Plan</button>
+                </div>
+                
+                <!-- Enterprise Package -->
+                <div class="pricing-card">
+                    <div class="text-center mb-8">
+                        <div class="text-5xl mb-4">💎</div>
+                        <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+                        <div class="text-4xl font-bold text-indigo-400 mb-2">$999</div>
+                        <div class="text-slate-400">For large projects</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Unlimited pages
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Free mobile app
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Complete CMS
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Custom APIs
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            Training included
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-400 mr-3">✓</span>
+                            1 year support
+                        </li>
+                    </ul>
+                    <button class="cyber-btn w-full">Choose Plan</button>
+                </div>
+            </div>
+            
+            <!-- Special Services -->
+            <div class="mt-16">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold mb-4">Exclusive <span class="holographic">Services</span></h3>
+                    <p class="text-xl text-slate-400">Premium offerings for discerning clients</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass p-8 neon-border">
+                        <div class="flex items-center mb-6">
+                            <div class="text-5xl mr-4">⚡</div>
+                            <div>
+                                <h4 class="text-2xl font-bold">Rush Delivery</h4>
+                                <p class="text-slate-400">48-hour turnaround</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-6">
+                            Urgent project delivery with guaranteed quality and professional standards
+                        </p>
+                        <div class="text-2xl font-bold text-indigo-400 mb-4">+50% of base price</div>
+                        <button class="cyber-btn w-full">Request Now</button>
+                    </div>
+                    
+                    <div class="glass p-8 neon-border">
+                        <div class="flex items-center mb-6">
+                            <div class="text-5xl mr-4">🎯</div>
+                            <div>
+                                <h4 class="text-2xl font-bold">Free Consultation</h4>
+                                <p class="text-slate-400">Comprehensive planning session</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-6">
+                            One-hour strategy session to discuss your project and determine the best solutions
+                        </p>
+                        <div class="text-2xl font-bold text-green-400 mb-4">Completely Free</div>
+                        <button class="cyber-btn w-full">Book Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 relative">
+        <div class="floating-particles"></div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-6">
+                    Client <span class="holographic">Testimonials</span>
+                </h2>
+                <p class="text-xl text-slate-400">What clients say about my work</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-xl mr-4">
+                            👨‍💼
+                        </div>
+                        <div>
+                            <div class="font-bold">Ahmed Mahmoud</div>
+                            <div class="text-sm text-slate-400">E-commerce Owner</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        "Omar delivered an exceptional e-commerce platform that exceeded all expectations. The design is stunning and performance is incredible."
+                    </p>
+                    <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-full flex items-center justify-center text-xl mr-4">
+                            👩‍💼
+                        </div>
+                        <div>
+                            <div class="font-bold">Fatima Ali</div>
+                            <div class="text-sm text-slate-400">Company Manager</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        "The mobile app Omar developed for our company has been a huge success. Beautiful design and flawless performance."
+                    </p>
+                    <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center text-xl mr-4">
+                            👨‍🏫
+                        </div>
+                        <div>
+                            <div class="font-bold">Mohamed Hassan</div>
+                            <div class="text-sm text-slate-400">Startup Founder</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        "Despite his young age, Omar is incredibly talented. He built our complex platform with precision and expertise."
+                    </p>
+                    <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="floating-particles"></div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black mb-6">
+                    Get In <span class="holographic">Touch</span>
+                </h2>
+                <p class="text-xl text-slate-400">Ready to start your next project? Let's talk!</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="cyber-form">
+                        <h3 class="text-2xl font-bold mb-8 neon-text">Send Message</h3>
+                        <form>
+                            <div class="mb-6">
+                                <label class="block text-slate-400 mb-2 font-semibold">Full Name</label>
+                                <input type="text" class="cyber-input" placeholder="Enter your name" required>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-slate-400 mb-2 font-semibold">Email Address</label>
+                                <input type="email" class="cyber-input" placeholder="example@email.com" required>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-slate-400 mb-2 font-semibold">Phone Number</label>
+                                <input type="tel" class="cyber-input" placeholder="+1 234 567 8900">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-slate-400 mb-2 font-semibold">Project Type</label>
+                                <select class="cyber-input">
+                                    <option>Website Development</option>
+                                    <option>Mobile App</option>
+                                    <option>E-commerce</option>
+                                    <option>UI/UX Design</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-8">
+                                <label class="block text-slate-400 mb-2 font-semibold">Project Details</label>
+                                <textarea class="cyber-input" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="cyber-btn w-full text-lg py-4">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 neon-text">Contact Information</h3>
+                        </div>
+                        
+                        <div class="glass p-6 card-3d">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center text-xl mr-4">
+                                    📧
+                                </div>
+                                <div>
+                                    <div class="font-bold">Email</div>
+                                    <div class="text-slate-400">omarmohamed02@gmail.com</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass p-6 card-3d">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center text-xl mr-4">
+                                    📱
+                                </div>
+                                <div>
+                                    <div class="font-bold">WhatsApp</div>
+                                    <div class="text-slate-400">01025866342</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass p-6 card-3d">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-xl mr-4">
+                                    💼
+                                </div>
+                                <div>
+                                    <div class="font-bold">LinkedIn</div>
+                                    <div class="text-slate-400">linkedin.com/in/omar-mohamed</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass p-6 card-3d">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gray-600 rounded-lg flex items-center justify-center text-xl mr-4">
+                                    💻
+                                </div>
+                            <a href="https://github.com/omarmohamedelsayed02">    <div>
+                                    <div class="font-bold">GitHub</div>
+                                    <div class="text-slate-400">github.com/omarmohamedelsayed02</div>
+                                </div></a>
+                            </div>
+                        </div>
+                        
+                        <div class="glass p-6 neon-border">
+                            <h4 class="font-bold mb-4 neon-text">Working Hours</h4>
+                            <div class="space-y-2 text-slate-400">
+                                <div>Monday - Friday: 9:00 AM - 11:00 PM</div>
+                                <div>Saturday: 10:00 AM - 8:00 PM</div>
+                                <div class="text-green-400 font-semibold">Available for urgent projects 24/7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="holographic">Omar Mohamed</span>
+                    </div>
+                    <p class="text-slate-400 mb-6">Full Stack Developer specializing in creating innovative digital solutions</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center hover:bg-indigo-700 transition-colors">📘</a>
+                        <a href="#" class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center hover:bg-blue-700 transition-colors">🐦</a>
+                        <a href="#" class="w-10 h-10 bg-gray-600 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">💻</a>
+                        <a href="#" class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center hover:bg-green-700 transition-colors">📱</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 neon-text">Services</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Web Development</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Mobile Apps</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">UI/UX Design</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 neon-text">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#about" class="hover:text-indigo-400 transition-colors">About Me</a></li>
+                        <li><a href="#projects" class="hover:text-indigo-400 transition-colors">Projects</a></li>
+                        <li><a href="#pricing" class="hover:text-indigo-400 transition-colors">Pricing</a></li>
+                        <li><a href="#contact" class="hover:text-indigo-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 neon-text">Contact Info</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li>📧 omar.mohamed@email.com</li>
+                        <li>📱 +966 50 123 4567</li>
+                        <li>📍 Riyadh, Saudi Arabia</li>
+                        <li>🕒 Available 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2024 Omar Mohamed. All rights reserved. Built with 💜 and cutting-edge tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fab" id="fab">
+        ↑
+    </div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
