@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo Shop - E-commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark" class="min-h-screen">
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <div class="theme-toggle-ball"></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Page Header -->
+  <header class="sticky top-0 z-40 bg-[var(--dark)]/80 backdrop-blur border-b border-[var(--border)]">
+    <div class="container mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-black holographic">Neo Shop</a>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-slate-400 hover:text-indigo-400 transition">Home</a>
+        <a href="shop.html" class="text-slate-200 font-semibold">Shop</a>
+        <button id="openCartBtn" class="relative cyber-btn py-2 px-4">
+          Cart
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Intro -->
+  <section class="relative bg-grid py-12">
+    <div class="floating-particles"></div>
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h1 class="text-3xl md:text-5xl font-black mb-2">Discover Next‑Gen Products</h1>
+          <p class="text-slate-400 max-w-2xl">Browse curated tech, accessories, and lifestyle products. Smooth UI, blazing performance, and a delightful cart experience.</p>
+        </div>
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <div class="relative flex-1 md:flex-none">
+            <input id="searchInput" type="text" placeholder="Search products..." class="cyber-input w-full md:w-80 pr-10" />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500">🔎</span>
+          </div>
+          <select id="sortSelect" class="cyber-input md:w-56">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Rating</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div id="categoryChips" class="flex flex-wrap gap-3 mt-6">
+        <button class="filter-chip active" data-category="All">All</button>
+        <button class="filter-chip" data-category="Watches">Watches</button>
+        <button class="filter-chip" data-category="Phones">Phones</button>
+        <button class="filter-chip" data-category="Laptops">Laptops</button>
+        <button class="filter-chip" data-category="Audio">Audio</button>
+        <button class="filter-chip" data-category="Accessories">Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="container mx-auto px-6 py-10">
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+  </main>
+
+  <!-- Cart Drawer Backdrop -->
+  <div id="cartBackdrop" class="fixed inset-0 bg-black/60 opacity-0 pointer-events-none transition-opacity"></div>
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[var(--dark-light)] border-l border-[var(--border)] translate-x-full transition-transform z-50 flex flex-col">
+    <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+      <h2 class="text-xl font-bold">Your Cart</h2>
+      <button id="closeCartBtn" class="cyber-btn py-2 px-4" style="background: transparent; border: 2px solid var(--primary);">Close</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    <div class="border-t border-[var(--border)] p-4">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-slate-400">Subtotal</span>
+        <span id="cartSubtotal" class="text-2xl font-bold text-indigo-400">$0.00</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="clearCartBtn" class="cyber-btn w-full" style="background: transparent; border: 2px solid var(--primary);">Clear</button>
+        <button id="checkoutBtn" class="cyber-btn w-full">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer mini -->
+  <footer class="mt-16 glass py-8">
+    <div class="container mx-auto px-6 flex items-center justify-between">
+      <p class="text-slate-400">© 2024 Neo Shop</p>
+      <a href="index.html" class="cyber-btn py-2 px-4" style="background: transparent; border: 2px solid var(--primary);">Back to Portfolio</a>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <div class="fab" id="fab">↑</div>
+
+  <script src="script.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>
