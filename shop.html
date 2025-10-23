@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoShop - E‑commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Page-scoped adjustments */
+    .page-container { max-width: 1200px; }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <div class="theme-toggle-ball"></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Decorative Effects -->
+  <div class="code-bg" id="codeBg"></div>
+  <div class="floating-particles"></div>
+
+  <!-- Header / Nav -->
+  <header class="w-full sticky top-0 z-[900] backdrop-blur bg-black/40 border-b border-slate-800">
+    <div class="page-container mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 grid place-content-center text-xl">🛍️</div>
+        <div class="text-2xl font-extrabold tracking-tight">
+          <span class="holographic">NeoShop</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-slate-300">
+        <a href="#" class="hover:text-white">Home</a>
+        <a href="#catalog" class="hover:text-white">Catalog</a>
+        <a href="#deals" class="hover:text-white">Deals</a>
+        <a href="#contact" class="hover:text-white">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="cartButton" class="relative cyber-btn px-4 py-2">
+          <span>Cart</span>
+          <span id="cartCount" class="absolute -top-2 -right-2 text-xs bg-red-500 rounded-full w-6 h-6 grid place-content-center font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-grid">
+    <div class="page-container mx-auto px-6 py-12 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="text-sm text-cyan-400 mb-3 font-semibold tracking-wider uppercase">Welcome to NeoShop</div>
+          <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">Discover Products with Futuristic Flair</h1>
+          <p class="text-slate-400 text-lg mb-6">Search, filter, and build your cart. Smooth UX, neon aesthetics, blazing performance.</p>
+          <div class="flex gap-4">
+            <a href="#catalog" class="cyber-btn">Shop Now</a>
+            <a href="#deals" class="cyber-btn" style="background: transparent; border: 2px solid var(--primary);">View Deals</a>
+          </div>
+        </div>
+        <div class="glass p-8 neon-border">
+          <div class="font-mono text-sm text-cyan-400 leading-relaxed">
+            <div class="mb-2">const cart = { items: [] };</div>
+            <div class="mb-2">function addToCart(product) { cart.items.push(product); }</div>
+            <div class="mb-2">// Elevate your shopping experience ✨</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Controls -->
+  <section id="catalog" class="py-8">
+    <div class="page-container mx-auto px-6">
+      <div class="glass p-4 md:p-6 rounded-2xl">
+        <div class="flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+          <div class="flex-1 flex gap-3">
+            <input id="searchInput" type="text" class="cyber-input" placeholder="Search products..." aria-label="Search products" />
+            <select id="sortSelect" class="cyber-input w-48" aria-label="Sort by">
+              <option value="popularity">Sort: Popularity</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating: High to Low</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+          <div class="flex-1 flex flex-wrap gap-2" id="categoryFilters" aria-label="Category filters">
+            <!-- Filled by JS -->
+          </div>
+          <div class="w-full lg:w-auto flex items-center gap-3">
+            <label class="text-slate-400 text-sm">Max Price</label>
+            <input id="priceRange" type="range" min="0" max="500" value="500" class="w-48" />
+            <span id="priceValue" class="font-semibold">$500</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <section class="py-4">
+    <div class="page-container mx-auto px-6">
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Deals / Promo -->
+  <section id="deals" class="py-12">
+    <div class="page-container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="pricing-card featured">
+          <div class="text-2xl font-bold mb-2">Weekend Mega Sale</div>
+          <p class="text-slate-400 mb-4">Up to 40% off select items</p>
+          <button class="cyber-btn">Explore Deals</button>
+        </div>
+        <div class="pricing-card">
+          <div class="text-2xl font-bold mb-2">New Arrivals</div>
+          <p class="text-slate-400 mb-4">Fresh drops every week</p>
+          <button class="cyber-btn">Browse New</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (simple) -->
+  <footer id="contact" class="glass py-10 mt-10">
+    <div class="page-container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-slate-400">© <span id="year"></span> NeoShop. All rights reserved.</div>
+      <div class="flex gap-3">
+        <a href="index.html" class="cyber-btn" style="background: transparent; border: 2px solid var(--primary);">Back to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer & Overlay -->
+  <div id="cartOverlay" class="cart-overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <div class="text-xl font-bold">Your Cart</div>
+      <button id="closeCart" aria-label="Close cart">✖</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <div class="flex items-center justify-between text-slate-300"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="flex items-center justify-between text-slate-300"><span>Shipping</span><span id="shipping">$0.00</span></div>
+      <div class="flex items-center justify-between font-bold text-white mt-2"><span>Total</span><span id="total">$0.00</span></div>
+      <div class="mt-4 flex gap-2">
+        <input id="couponInput" class="cyber-input" placeholder="Coupon code" />
+        <button id="applyCoupon" class="cyber-btn">Apply</button>
+      </div>
+      <button id="checkoutBtn" class="cyber-btn w-full mt-4">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✖</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content max-w-lg">
+      <button class="modal-close" id="checkoutClose">✖</button>
+      <h3 class="text-2xl font-bold mb-4">Checkout</h3>
+      <form id="checkoutForm" class="space-y-4">
+        <input required class="cyber-input" placeholder="Full name" />
+        <input required type="email" class="cyber-input" placeholder="Email" />
+        <input required class="cyber-input" placeholder="Address" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input required class="cyber-input" placeholder="City" />
+          <input required class="cyber-input" placeholder="ZIP" />
+        </div>
+        <button class="cyber-btn w-full">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="shop.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
